@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Street Sticker Archive</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#15141a;--panel:#1e1d25;--line:#2f2d3a;--text:#ece9f2;--muted:#9b97a8;--hot:#ff5c9d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
@@ -105,9 +104,9 @@ function placeholder(s){
     o+=rnd()>.5?'<circle cx="'+x+'" cy="'+y+'" r="'+z/1.6+'" fill="'+c+'"/>':'<rect x="'+(x-z/2)+'" y="'+(y-z/2)+'" width="'+z+'" height="'+z+'" rx="6" fill="'+c+'" transform="rotate('+Math.floor(rnd()*60-30)+' '+x+' '+y+')"/>';
   }
   var ini=s.no;
-  return o+'<text x="100" y="118" text-anchor="middle" font-size="44" font-weight="800" fill="#111" stroke="#fff" stroke-width="6" paint-order="stroke" font-family="Bricolage Grotesque,system-ui,sans-serif">'+ini+'</text></svg>';
+  return o+'<text x="100" y="118" text-anchor="middle" font-size="44" font-weight="800" fill="#111" stroke="#fff" stroke-width="6" paint-order="stroke" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">'+ini+'</text></svg>';
 }
-function art(s){return s.photo?'<img src="images/'+encodeURI(s.photo)+'" alt="Sticker '+s.no+'" loading="lazy">':placeholder(s)}
+function art(s){return s.photo?'<img src="Images/'+encodeURI(s.photo)+'" alt="Sticker '+s.no+'" loading="lazy">':placeholder(s)}
 function parseCSV(t,raw){var rows=[],r=[],c="",q=false;t=t.replace(/^\uFEFF/,"");
   for(var i=0;i<t.length;i++){var ch=t[i];
     if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
@@ -240,7 +239,7 @@ function artistPage(name){
   app.innerHTML='<h1>'+esc(name)+'</h1>'+(a.bio?'<p class="lede">'+esc(a.bio)+'</p>':'')+(links.length?'<div class="chips">'+links.join("")+'</div>':'')+
   '<p class="count">'+list.length+(list.length===1?" sticker":" stickers")+'</p><div class="grid">'+list.map(card).join("")+'</div><a class="back" href="#/artists">All artists</a>';
 }
-fetch("artists.csv").then(function(r){return r.ok?r.text():""}).then(function(t){
+fetch("Artists.csv").then(function(r){return r.ok?r.text():""}).then(function(t){
   if(!t)return;
   parseCSV(t,true).forEach(function(o){if(o.artist)AINFO[o.artist.toLowerCase()]={instagram:fixInsta(o.instagram),website:fixUrl(o.website),bio:o.bio}});
   if(S.length&&location.hash.indexOf("#/artist/")===0)route();
@@ -277,11 +276,11 @@ document.addEventListener("click",function(e){
   if(onHome){update()}else{location.hash="#/"}
 });
 window.addEventListener("hashchange",route);
-fetch("stickers.csv").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+fetch("Stickers.csv").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
   S=parseCSV(t);
   S.forEach(function(s){s.artists=s.artist==="Unknown"?[]:s.artist.split(";").map(function(x){return x.trim()}).filter(Boolean);if(!s.artists.length)s.artists=["Unknown"];s.artist=s.artists.join(" & ")});var n={};S.forEach(function(s){n[s.genre]=(n[s.genre]||0)+1});
   GENRES=Object.keys(n).sort(function(a,b){return n[b]-n[a]});route();
-}).catch(function(){app.innerHTML='<p class="empty">Could not load stickers.csv. Check that it sits next to index.html and is named exactly that.</p>'});
+}).catch(function(){app.innerHTML='<p class="empty">Could not load Stickers.csv. Check that it sits next to index.html and is named exactly that.</p>'});
 </script>
 </body>
 </html>
